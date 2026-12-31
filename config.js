@@ -75,7 +75,7 @@ const INVITE_CONFIG = {
       time: "6:00 PM onwards",
       venue: "Suchona Party Palace",
       address: "Avenue Junayad Tower, 7, 1 Thana Rd, Savar 1340",
-      mapQuery: "23.7600768,90.3708672",
+      mapQuery: "23.838016,90.251002",
       calDate: "2027-03-27",
       calStart: "18:00",
       calEnd: "23:00",
@@ -88,7 +88,7 @@ const INVITE_CONFIG = {
   venue: {
     name: "Suchona Party Palace",
     address: "Avenue Junayad Tower, 7, 1 Thana Rd, Savar 1340",
-    mapQuery: "23.7600768,90.3708672",
+    mapQuery: "23.838016,90.251002",
     mapZoom: 15,
   },
 
@@ -190,7 +190,7 @@ const INVITE_CONFIG = {
         time: "সন্ধ্যা ৬টা থেকে",
         venue: "সুচনা পার্টি প্যালেস",
         address: "অ্যাভেনিউ জুনায়াদ টাওয়ার, ৭, ১ থানা রোড, সাভার ১৩৪০",
-        mapQuery: "23.7600768,90.3708672",
+        mapQuery: "23.838016,90.251002",
         calDate: "2027-03-27",
         calStart: "18:00",
         calEnd: "23:00",

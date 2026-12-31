@@ -14,7 +14,7 @@ test('client details are set for the Hasibur & Sadia reception with the groom fi
   assert.equal(config.dateDisplay, 'Saturday, 27 March 2027');
   assert.equal(config.venue.name, 'Suchona Party Palace');
   assert.match(config.venue.address, /Avenue Junayad Tower/);
-  assert.equal(config.venue.mapQuery, '23.7600768,90.3708672');
+  assert.equal(config.venue.mapQuery, '23.838016,90.251002');
   assert.equal(config.events[0].venue, 'Suchona Party Palace');
   assert.equal(config.bn.venue.name, 'সুচনা পার্টি প্যালেস');
   assert.match(config.welcome.parents1, /Minas Uddin/);
