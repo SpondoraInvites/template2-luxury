@@ -73,9 +73,9 @@ const INVITE_CONFIG = {
       tagline: "join us for an evening of celebration & blessings",
       date: "Saturday, 27 March 2027",
       time: "6:00 PM onwards",
-      venue: "Suchona, Savar, Dhaka",
-      address: "Savar, Dhaka",
-      mapQuery: "Suchona Savar Dhaka",
+      venue: "Suchona Party Palace",
+      address: "Avenue Junayad Tower, 7, 1 Thana Rd, Savar 1340",
+      mapQuery: "23.7600768,90.3708672",
       calDate: "2027-03-27",
       calStart: "18:00",
       calEnd: "23:00",
@@ -86,9 +86,9 @@ const INVITE_CONFIG = {
   /* ---------- Venue / map ----------
      Shown in the map section (usually your main event). */
   venue: {
-    name: "Suchona, Savar, Dhaka",
-    address: "Savar, Dhaka",
-    mapQuery: "Suchona Savar Dhaka",
+    name: "Suchona Party Palace",
+    address: "Avenue Junayad Tower, 7, 1 Thana Rd, Savar 1340",
+    mapQuery: "23.7600768,90.3708672",
     mapZoom: 15,
   },
 
@@ -188,9 +188,9 @@ const INVITE_CONFIG = {
         tagline: "উদযাপন ও দোয়ার এক সন্ধ্যায় আপনাকে স্বাগতম",
         date: "শনিবার, ২৭ মার্চ ২০২৭",
         time: "সন্ধ্যা ৬টা থেকে",
-        venue: "সুচনা, সাভার, ঢাকা",
-        address: "সাভার, ঢাকা",
-        mapQuery: "Suchona Savar Dhaka",
+        venue: "সুচনা পার্টি প্যালেস",
+        address: "অ্যাভেনিউ জুনায়াদ টাওয়ার, ৭, ১ থানা রোড, সাভার ১৩৪০",
+        mapQuery: "23.7600768,90.3708672",
         calDate: "2027-03-27",
         calStart: "18:00",
         calEnd: "23:00",
@@ -199,8 +199,8 @@ const INVITE_CONFIG = {
     ],
 
     venue: {
-      name: "সুচনা, সাভার, ঢাকা",
-      address: "সাভার, ঢাকা",
+      name: "সুচনা পার্টি প্যালেস",
+      address: "অ্যাভেনিউ জুনায়াদ টাওয়ার, ৭, ১ থানা রোড, সাভার ১৩৪০",
     },
 
     customSections: [
