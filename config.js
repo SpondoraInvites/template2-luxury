@@ -30,7 +30,7 @@ const INVITE_CONFIG = {
   /* ---------- Couple ---------- */
   couple: {
     name1: "Md Hasibur Rahman",
-    name2: "Sadia Hossen Antora",
+    name2: "Sadia Hossen",
     initials: "H&S",           // monogram crest (intro, hero, footer)
     hashtag: "#HasiburAndSadia",
   },
@@ -38,7 +38,7 @@ const INVITE_CONFIG = {
   /* ---------- Ceremony / occasion ---------- */
   // Reception datetime — local time. Countdown, calendar links and the
   // displayed date all derive from this one value.
-  weddingDateTime: "2027-03-27T18:00:00+06:00",
+  weddingDateTime: "2027-03-27T14:00:00+06:00",
   dateDisplay: "Saturday, 27 March 2027",
   city: "Savar, Dhaka",
 
@@ -49,7 +49,7 @@ const INVITE_CONFIG = {
   /* ---------- Families / welcome ---------- */
   welcome: {
     parents1: "Son of Md Minas Uddin & Rabeya Begum",
-    parents2: "Daughter of Md Delowar Hossen Alal & Farida Akter",
+    parents2: "Daughter of Md Delowar Hossen & Farida Akter",
     inviteLine:
       "request the honour of your presence at their reception celebration, as they begin a beautiful new chapter together.",
   },
@@ -70,14 +70,14 @@ const INVITE_CONFIG = {
     {
       tag: "Reception",
       name: "Reception",
-      tagline: "join us for an evening of celebration & blessings",
+      tagline: "join us for an afternoon of celebration & blessings",
       date: "Saturday, 27 March 2027",
-      time: "6:00 PM onwards",
+      time: "2:00 PM onwards",
       venue: "Suchona Party Palace",
       address: "Avenue Junayad Tower, 7, 1 Thana Rd, Savar 1340",
       mapQuery: "23.838016,90.251002",
       calDate: "2027-03-27",
-      calStart: "18:00",
+      calStart: "14:00",
       calEnd: "23:00",
       calTz: "Asia/Dhaka",
     },
@@ -119,7 +119,7 @@ const INVITE_CONFIG = {
         },
         {
           q: "Will there be photography?",
-          a: "Yes — our photographers will quietly roam the evening. Dress ready; the albums will be shared with everyone who joins.",
+          a: "Yes — our photographers will quietly roam the afternoon. Dress ready; the albums will be shared with everyone who joins.",
         },
         {
           q: "Can we bring the children?",
@@ -165,14 +165,14 @@ const INVITE_CONFIG = {
   bn: {
     couple: {
       name1: "মোঃ হাসিবুর রহমান",
-      name2: "সাদিয়া হোসেন অন্তরা",
+      name2: "সাদিয়া হোসেন",
     },
     dateDisplay: "শনিবার, ২৭ মার্চ ২০২৭",
     city: "সাভার, ঢাকা",
 
     welcome: {
       parents1: "পুত্র — মোঃ মিনাস উদ্দিন ও রাবেয়া বেগম",
-      parents2: "কন্যা — মোঃ দেলোয়ার হোসেন আলাল ও ফরিদা আক্তার",
+      parents2: "কন্যা — মোঃ দেলোয়ার হোসেন ও ফরিদা আক্তার",
       inviteLine:
         "আপনাদের সৌভাগ্য ও আশীর্বাদে তাঁরা শুরু করতে যাচ্ছে জীবনের নতুন অধ্যায় — সেই আয়োজনে আপনাদের আন্তরিক আমন্ত্রণ।",
     },
@@ -185,14 +185,14 @@ const INVITE_CONFIG = {
       {
         tag: "রিসেপশন",
         name: "রিসেপশন",
-        tagline: "উদযাপন ও দোয়ার এক সন্ধ্যায় আপনাকে স্বাগতম",
+        tagline: "উদযাপন ও দোয়ার এক দুপুরে আপনাকে স্বাগতম",
         date: "শনিবার, ২৭ মার্চ ২০২৭",
-        time: "সন্ধ্যা ৬টা থেকে",
+        time: "দুপুর ২টা থেকে",
         venue: "সুচনা পার্টি প্যালেস",
         address: "অ্যাভেনিউ জুনায়াদ টাওয়ার, ৭, ১ থানা রোড, সাভার ১৩৪০",
         mapQuery: "23.838016,90.251002",
         calDate: "2027-03-27",
-        calStart: "18:00",
+        calStart: "14:00",
         calEnd: "23:00",
         calTz: "Asia/Dhaka",
       },
@@ -220,7 +220,7 @@ const INVITE_CONFIG = {
           },
           {
             q: "ছবি তোলা হবে কি?",
-            a: "হ্যাঁ — আমাদের আলোকচিত্রীরা সারা সন্ধ্যা নিঃশব্দে ঘুরে বেড়াবেন। সাজানো থাকুন; অ্যালবাম সবার সাথে শেয়ার করা হবে।",
+            a: "হ্যাঁ — আমাদের আলোকচিত্রীরা সারাদিন নিঃশব্দে ঘুরে বেড়াবেন। সাজানো থাকুন; অ্যালবাম সবার সাথে শেয়ার করা হবে।",
           },
           {
             q: "বাচ্চাদের নিয়ে আসা যাবে?",

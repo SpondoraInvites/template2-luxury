@@ -9,8 +9,8 @@ const config = vm.runInNewContext(`${source}\nINVITE_CONFIG`);
 
 test('client details are set for the Hasibur & Sadia reception with the groom first', () => {
   assert.equal(config.couple.name1, 'Md Hasibur Rahman');
-  assert.equal(config.couple.name2, 'Sadia Hossen Antora');
-  assert.match(config.weddingDateTime, /^2027-03-27T/);
+  assert.equal(config.couple.name2, 'Sadia Hossen');
+  assert.equal(config.weddingDateTime, '2027-03-27T14:00:00+06:00');
   assert.equal(config.dateDisplay, 'Saturday, 27 March 2027');
   assert.equal(config.venue.name, 'Suchona Party Palace');
   assert.match(config.venue.address, /Avenue Junayad Tower/);
@@ -19,10 +19,14 @@ test('client details are set for the Hasibur & Sadia reception with the groom fi
   assert.equal(config.bn.venue.name, 'সুচনা পার্টি প্যালেস');
   assert.match(config.welcome.parents1, /Minas Uddin/);
   assert.match(config.welcome.parents1, /Rabeya Begum/);
-  assert.match(config.welcome.parents2, /Delowar Hossen Alal/);
+  assert.equal(config.welcome.parents2, 'Daughter of Md Delowar Hossen & Farida Akter');
   assert.match(config.welcome.parents2, /Farida Akter/);
   assert.equal(config.bn.couple.name1, 'মোঃ হাসিবুর রহমান');
-  assert.equal(config.bn.couple.name2, 'সাদিয়া হোসেন অন্তরা');
+  assert.equal(config.bn.couple.name2, 'সাদিয়া হোসেন');
+  assert.equal(config.events[0].time, '2:00 PM onwards');
+  assert.equal(config.events[0].calStart, '14:00');
+  assert.equal(config.bn.events[0].time, 'দুপুর ২টা থেকে');
+  assert.match(config.bn.welcome.parents2, /মোঃ দেলোয়ার হোসেন ও ফরিদা আক্তার/);
 });
 
 test('removed sections are gone from both languages', () => {
