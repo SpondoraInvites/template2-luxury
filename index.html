@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mehjabin &amp; Arman — Wedding Invitation</title>
-  <meta name="description" content="With the blessings of Almighty Allah, we joyfully invite you to the wedding of Mehjabin & Arman — 12 February 2027, Dhaka." />
+  <title>Md Hasibur Rahman &amp; Sadia Hossen Antora — Wedding Invitation</title>
+  <meta name="description" content="With the blessings of Almighty Allah, we joyfully invite you to the reception of Hasibur & Sadia — 27 March 2027, Savar, Dhaka." />
 
   <!-- Social sharing (update per client) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mehjabin &amp; Arman — Wedding Invitation" />
-  <meta property="og:description" content="Join us as we celebrate — 12 February 2027, Dhaka." />
+  <meta property="og:title" content="Md Hasibur Rahman &amp; Sadia Hossen Antora — Wedding Invitation" />
+  <meta property="og:description" content="Join us as we celebrate — 27 March 2027, Savar, Dhaka." />
   <meta property="og:url" content="https://template2-luxury.spondorainvites.com/" />
   <meta property="og:image" content="https://template2-luxury.spondorainvites.com/assets/og-image.jpg" />
   <meta property="og:image:secure_url" content="https://template2-luxury.spondorainvites.com/assets/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mehjabin &amp; Arman — 12 February 2027, Dhaka" />
+  <meta property="og:image:alt" content="Hasibur &amp; Sadia — 27 March 2027, Savar, Dhaka" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://template2-luxury.spondorainvites.com/assets/og-image.jpg" />
   <link rel="canonical" href="https://template2-luxury.spondorainvites.com/" />
@@ -37,15 +37,20 @@
     })();
   </script>
 
-  <!-- Restore the visitor's chosen language (EN/বাং) before first paint so
-       Bangla readers don't get a flash of English. -->
+  <!-- Default to Bangla before first paint; English only after the visitor
+       toggles it. -->
   <script>
     (function () {
       try {
-        if (localStorage.getItem("invite-lang") === "bn") {
+        var saved = localStorage.getItem("invite-lang");
+        if (saved === "en") {
+          document.documentElement.lang = "en";
+        } else {
           document.documentElement.lang = "bn";
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.lang = "bn";
+      }
     })();
   </script>
 
@@ -83,13 +88,13 @@
       <p class="blessing intro__blessing" data-blessing>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 
       <div class="crest crest--intro" aria-hidden="true">
-        <span class="crest__initials" data-initials>M&amp;A</span>
+        <span class="crest__initials" data-initials>H&amp;S</span>
       </div>
 
       <p class="intro__eyebrow" data-i18n="introEyebrow">You are cordially invited to</p>
       <h1 class="intro__names">
         <span class="name-wrap">
-          <span class="script-name" data-name1>Mehjabin Karim</span>
+          <span class="script-name" data-name1>Md Hasibur Rahman</span>
           <svg class="scribble" viewBox="0 0 200 22" aria-hidden="true" preserveAspectRatio="none">
             <path class="scribble__pass scribble__pass--1" pathLength="1" d="M6 13 C42 4 78 19 112 10 S176 4 194 11" />
             <path class="scribble__pass scribble__pass--2" pathLength="1" d="M12 16 C52 9 92 20 132 12 S182 8 190 14" />
@@ -97,7 +102,7 @@
         </span>
         <span class="intro__amp script-amp" data-i18n="heroAmp">&amp;</span>
         <span class="name-wrap">
-          <span class="script-name" data-name2>Arman Hossain</span>
+          <span class="script-name" data-name2>Sadia Hossen Antora</span>
           <svg class="scribble" viewBox="0 0 200 22" aria-hidden="true" preserveAspectRatio="none">
             <path class="scribble__pass scribble__pass--1" pathLength="1" d="M6 13 C42 4 78 19 112 10 S176 4 194 11" />
             <path class="scribble__pass scribble__pass--2" pathLength="1" d="M12 16 C52 9 92 20 132 12 S182 8 190 14" />
@@ -148,14 +153,14 @@
             <path pathLength="1" d="M9 33 q7.5 4.5 15 0 q7.5 4.5 15 0" />
             <path pathLength="1" d="M13 39 q5.5 3.5 11 0 q5.5 3.5 11 0" />
           </svg>
-          <span class="crest__initials" data-initials>M&amp;A</span>
+          <span class="crest__initials" data-initials>H&amp;S</span>
         </div>
 
-        <p class="eyebrow hero__eyebrow fx" style="--d:.45s" data-i18n="eyebrowWedding">The Wedding of</p>
+        <p class="eyebrow hero__eyebrow fx" style="--d:.45s" data-i18n="eyebrowWedding">The Reception of</p>
 
         <h1 class="hero__names">
           <span class="name-wrap fx" style="--d:.6s">
-            <span class="script-name" data-name1>Mehjabin Karim</span>
+            <span class="script-name" data-name1>Md Hasibur Rahman</span>
             <svg class="scribble" viewBox="0 0 200 22" aria-hidden="true" preserveAspectRatio="none">
               <path class="scribble__pass scribble__pass--1" pathLength="1" d="M6 13 C42 4 78 19 112 10 S176 4 194 11" />
               <path class="scribble__pass scribble__pass--2" pathLength="1" d="M12 16 C52 9 92 20 132 12 S182 8 190 14" />
@@ -163,7 +168,7 @@
           </span>
           <span class="hero__amp script-amp fx" style="--d:.75s" data-i18n="heroAmp">&amp;</span>
           <span class="name-wrap fx" style="--d:.9s">
-            <span class="script-name" data-name2>Arman Hossain</span>
+            <span class="script-name" data-name2>Sadia Hossen Antora</span>
             <svg class="scribble" viewBox="0 0 200 22" aria-hidden="true" preserveAspectRatio="none">
               <path class="scribble__pass scribble__pass--1" pathLength="1" d="M6 13 C42 4 78 19 112 10 S176 4 194 11" />
               <path class="scribble__pass scribble__pass--2" pathLength="1" d="M12 16 C52 9 92 20 132 12 S182 8 190 14" />
@@ -175,8 +180,8 @@
           <span></span><i></i><span></span>
         </div>
 
-        <p class="hero__date fx" style="--d:1.15s" data-date-display>Friday, 12 February 2027</p>
-        <p class="hero__place fx" style="--d:1.25s" data-city>Dhaka, Bangladesh</p>
+        <p class="hero__date fx" style="--d:1.15s" data-date-display>Saturday, 27 March 2027</p>
+        <p class="hero__place fx" style="--d:1.25s" data-city>Savar, Dhaka</p>
       </div>
 
       <div class="hero__scroll fx" style="--d:1.5s" aria-hidden="true">
@@ -194,13 +199,13 @@
       <p class="eyebrow" data-i18n="welcomeEyebrow">Together with their families</p>
 
       <div class="welcome__families">
-        <p class="welcome__parents" data-parents1>Daughter of Mr. Anwar Karim &amp; Mrs. Rubaba Karim</p>
+        <p class="welcome__parents" data-parents1>Son of Md Minas Uddin &amp; Rabeya Begum</p>
         <span class="welcome__divider" aria-hidden="true"></span>
-        <p class="welcome__parents" data-parents2>Son of Mr. Shahid Hossain &amp; Mrs. Farhana Hossain</p>
+        <p class="welcome__parents" data-parents2>Daughter of Md Delowar Hossen Alal &amp; Farida Akter</p>
       </div>
 
       <p class="welcome__line" data-invite-line>
-        request the honour of your presence at their wedding celebration, as they
+        request the honour of your presence at their reception celebration, as they
         begin a beautiful new chapter together.
       </p>
 
@@ -237,25 +242,6 @@
       </div>
     </section>
 
-    <!-- ============ OUR STORY ============ -->
-    <section class="story" id="story">
-      <p class="eyebrow eyebrow--rose" data-i18n="storyEyebrow">How It Began</p>
-      <h2 class="section-title" data-i18n-html="storyTitle">Our <em>Story</em></h2>
-
-      <div class="stitch" aria-hidden="true"><span></span><i></i><span></span></div>
-
-      <div class="story__timeline" id="storyList">
-        <span class="story__rail" id="storyRail" aria-hidden="true"></span>
-        <!-- Timeline chapters rendered from config.js -->
-        <article class="chapter">
-          <span class="chapter__dot" aria-hidden="true"></span>
-          <p class="chapter__label">Chapter One · 2021</p>
-          <h3 class="chapter__title">Where It Began</h3>
-          <p class="chapter__text">A friend's mehendi evening in Dhanmondi — too much roshomalai, one shared glance across the courtyard, and a conversation that lasted until the lights came on.</p>
-        </article>
-      </div>
-    </section>
-
     <!-- ============ EVENTS ============ -->
     <section class="events" id="events">
       <p class="eyebrow eyebrow--rose" data-i18n="whenWhere">When &amp; Where</p>
@@ -266,24 +252,11 @@
       <div class="events__list" id="eventList">
         <!-- Event cards rendered from config.js -->
         <article class="event-card">
-          <p class="event-card__tag">Wedding Ceremony</p>
-          <h3 class="event-card__name">Akd &amp; Reception</h3>
-          <p class="event-card__tagline">the blessed union, followed by dinner &amp; blessings</p>
+          <p class="event-card__tag">Reception</p>
+          <h3 class="event-card__name">Reception</h3>
+          <p class="event-card__tagline">join us for an evening of celebration &amp; blessings</p>
         </article>
       </div>
-    </section>
-
-    <!-- ============ GALLERY ============ -->
-    <section class="gallery" id="gallery">
-      <p class="eyebrow eyebrow--rose" data-i18n="galleryEyebrow">Captured Moments</p>
-      <h2 class="section-title" data-i18n-html="galleryTitle">Our <em>Gallery</em></h2>
-
-      <div class="stitch" aria-hidden="true"><span></span><i></i><span></span></div>
-
-      <div class="gallery__grid" id="galleryGrid">
-        <!-- Photo tiles rendered from config.js -->
-      </div>
-      <p class="gallery__hint" data-i18n="galleryHint">Tap a photo to view it close-up</p>
     </section>
 
     <!-- ============ CUSTOM SECTIONS (from config.js) ============ -->
@@ -300,88 +273,19 @@
 
           <div class="stitch stitch--left" aria-hidden="true"><span></span><i></i><span></span></div>
 
-          <p class="venue__name" data-venue-name>The Ruby Hall, Pan Pacific Sonargaon</p>
-          <p class="venue__address" data-venue-address>107 Kazi Nazrul Islam Ave, Dhaka 1215</p>
-          <a class="link-btn venue__directions" data-directions href="https://www.google.com/maps/search/?api=1&query=Pan+Pacific+Sonargaon+Dhaka" target="_blank" rel="noopener" data-i18n="openInMaps">Open in Google Maps ↗</a>
+          <p class="venue__name" data-venue-name>Suchona, Savar, Dhaka</p>
+          <p class="venue__address" data-venue-address>Savar, Dhaka</p>
+          <a class="link-btn venue__directions" data-directions href="https://www.google.com/maps/search/?api=1&query=Suchona+Savar+Dhaka" target="_blank" rel="noopener" data-i18n="openInMaps">Open in Google Maps ↗</a>
         </div>
 
         <div class="venue__frame">
           <iframe
             id="venueMap"
             title="Map to the wedding venue"
-            src="https://maps.google.com/maps?q=Pan%20Pacific%20Sonargaon%20Dhaka&z=15&output=embed"
+            src="https://maps.google.com/maps?q=Suchona%20Savar%20Dhaka&z=15&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ RSVP ============ -->
-    <section class="rsvp" id="rsvp">
-      <div class="rsvp__panel">
-        <p class="eyebrow eyebrow--rose" data-i18n="rsvpEyebrow">Will You Join Us?</p>
-        <h2 class="section-title" data-i18n-html="rsvpTitle">Kindly <em>Respond</em></h2>
-        <p class="rsvp__note" data-rsvp-note>Kindly respond by 1 February 2027 — the garden awaits your name.</p>
-
-        <form class="rsvp__form" id="rsvpForm" novalidate>
-          <div class="field">
-            <label class="field__label" for="rsvpName" data-i18n="yourName">Your Name</label>
-            <input class="field__input" type="text" id="rsvpName" name="name" autocomplete="name" data-i18n-attr="placeholder:namePlaceholder" placeholder="e.g. Rahim Uddin &amp; family" required />
-          </div>
-
-          <fieldset class="field field--choice">
-            <legend class="field__label" data-i18n="attendingQ">Will you be attending?</legend>
-            <div class="choice">
-              <label class="choice__opt">
-                <input type="radio" name="attending" value="yes" checked />
-                <span data-i18n="joyfullyYes">Joyfully, yes</span>
-              </label>
-              <label class="choice__opt">
-                <input type="radio" name="attending" value="no" />
-                <span data-i18n="regretfullyNo">Regretfully, no</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field" id="rsvpGuestsWrap">
-            <label class="field__label" for="rsvpGuests" data-i18n="guestsLabel">Number of Guests</label>
-            <select class="field__input" id="rsvpGuests" name="guests">
-              <option value="1">1 guest</option>
-              <option value="2" selected>2 guests</option>
-              <option value="3">3 guests</option>
-              <option value="4">4 guests</option>
-              <option value="5">5 guests</option>
-              <option value="6">6+ guests</option>
-            </select>
-          </div>
-
-          <fieldset class="field field--choice" id="rsvpEventsWrap">
-            <legend class="field__label" data-i18n="whichEvents">Which events will you attend?</legend>
-            <div class="choice" id="rsvpEvents">
-              <!-- Event checkboxes rendered from config.js -->
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label class="field__label" for="rsvpMessage">
-              <span data-i18n="messageLabel">A Message for the Couple</span>
-              <span class="field__optional" data-i18n="optionalLabel">(optional)</span>
-            </label>
-            <textarea class="field__input field__input--area" id="rsvpMessage" name="message" rows="3" data-i18n-attr="placeholder:messagePlaceholder" placeholder="Your wishes, duas &amp; blessings…"></textarea>
-          </div>
-
-          <button class="rsvp__submit" id="rsvpSubmit" type="submit">
-            <span class="rsvp__submit-label" data-i18n="sendRsvp">Send RSVP</span>
-          </button>
-        </form>
-
-        <div class="rsvp__done" id="rsvpDone" hidden>
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="32" cy="32" r="27" />
-            <path d="M20 33 l8.5 8.5 L44 25" />
-          </svg>
-          <p class="rsvp__done-note" data-rsvp-success>JazakAllah Khair! Your seat is being saved — we can't wait to celebrate with you.</p>
         </div>
       </div>
     </section>
@@ -397,12 +301,12 @@
             <path pathLength="1" d="M9 33 q7.5 4.5 15 0 q7.5 4.5 15 0" />
             <path pathLength="1" d="M13 39 q5.5 3.5 11 0 q5.5 3.5 11 0" />
           </svg>
-          <span class="crest__initials" data-initials>M&amp;A</span>
+          <span class="crest__initials" data-initials>H&amp;S</span>
         </div>
 
         <p class="footer__closing" data-closing>With love and prayers, we await your presence</p>
-        <p class="footer__names" data-footer-names>Mehjabin &amp; Arman</p>
-        <p class="footer__date" data-footer-date>12 · 02 · 2027 · Dhaka</p>
+        <p class="footer__names" data-footer-names>Md Hasibur Rahman &amp; Sadia Hossen Antora</p>
+        <p class="footer__date" data-footer-date>27 · 03 · 2027 · Savar</p>
 
         <div class="stitch" aria-hidden="true"><span></span><i></i><span></span></div>
 
@@ -426,7 +330,7 @@
           </div>
         </div>
 
-        <p class="footer__hashtag" data-hashtag>#MehjabinAndArman</p>
+        <p class="footer__hashtag" data-hashtag>#HasiburAndSadia</p>
 
         <div class="footer__socials">
           <a class="footer__social" data-social="instagram" href="https://www.instagram.com/spondora_invites/" target="_blank" rel="noopener" data-i18n-aria="socialInstagram" aria-label="Spondora Invites on Instagram">

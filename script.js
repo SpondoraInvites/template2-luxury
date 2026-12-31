@@ -58,7 +58,7 @@
       documentTitleSuffix: "Wedding Invitation",
       nameSep: "&",
       heroAmp: "&",
-      eyebrowWedding: "The Wedding of",
+      eyebrowWedding: "The Reception of",
       welcomeEyebrow: "Together with their families",
       introEyebrow: "You are cordially invited to",
       introLine: "a celebration of love, laughter & forever",
@@ -139,7 +139,7 @@
       documentTitleSuffix: "বিয়ের আমন্ত্রণ",
       nameSep: "ও",
       heroAmp: "ও",
-      eyebrowWedding: "বিবাহবন্ধনে",
+      eyebrowWedding: "রিসেপশন উপলক্ষে",
       welcomeEyebrow: "উভয় পরিবারের আন্তরিক আমন্ত্রণে",
       introEyebrow: "আপনাদের আন্তরিক আমন্ত্রণ",
       introLine: "ভালোবাসা, হাসি ও চিরকালের উদ্‌যাপন",
@@ -254,10 +254,9 @@
     if (!bnAvailable) return "en";
     try {
       var saved = localStorage.getItem(LANG_KEY);
-      if (saved === "bn" || saved === "en") return saved;
+      if (saved === "en") return "en";
     } catch (e) { /* storage unavailable (private mode etc.) */ }
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    return String(nav).toLowerCase().indexOf("bn") === 0 ? "bn" : "en";
+    return "bn";
   }
 
   function setLang(next, persist) {
