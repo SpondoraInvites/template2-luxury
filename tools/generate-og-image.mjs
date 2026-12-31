@@ -87,7 +87,7 @@ const html = `<!DOCTYPE html>
   <svg class="sprig sprig--right" viewBox="0 0 220 250" aria-hidden="true"><path d="M18 240 C62 176 118 101 202 20 M55 183 C24 170 17 147 20 125 C48 137 60 154 55 183 Z M100 128 C92 98 106 75 126 61 C137 91 127 113 100 128 Z M149 77 C171 52 195 51 215 60 C195 82 174 88 149 77 Z"/></svg>
   <div class="content">
     <div class="seal">${esc(cfg.couple.initials)}</div>
-    <p class="eyebrow">The Wedding Of</p>
+    <p class="eyebrow">The Reception Of</p>
     <div class="names">
       <span class="name">${esc(cfg.couple.name1)}</span>
       <span class="amp">&amp;</span>
