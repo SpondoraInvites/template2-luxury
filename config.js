@@ -19,6 +19,9 @@ const INVITE_CONFIG = {
      before audio). Set enabled: false to land straight on the hero. */
   intro: {
     enabled: true,          // false → skip the curtains entirely
+    autoOpen: true,         // true → the curtains part on their own shortly
+                            // after landing (no tap needed; music waits
+                            // for the guest's first tap instead)
     oncePerSession: false,  // true → the curtains only greet each guest
                             // once per browser session
   },
@@ -26,6 +29,18 @@ const INVITE_CONFIG = {
   /* ---------- Flowing petals ----------
      Set false to remove the drifting petal canvas entirely.        */
   petals: true,
+
+  /* ---------- Guided auto-scroll ----------
+     A second after the invitation opens, the page starts scrolling
+     gently on its own. Any manual scroll pauses it; after the guest
+     stops for 5 seconds it carries on from where they left off.
+     Set enabled: false to turn the guided scroll off.              */
+  autoScroll: {
+    enabled: true,
+    delay: 2000,       // ms after the curtains finish opening before scrolling starts
+    resumeDelay: 5000, // ms of quiet after a manual scroll before resuming
+    speed: 60,         // px per second
+  },
 
   /* ---------- Couple ---------- */
   couple: {

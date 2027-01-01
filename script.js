@@ -43,7 +43,23 @@
 
   var introEl = $("#intro");
   var introActive = !!(introEl && (!cfg.intro || cfg.intro.enabled !== false) && !reduced);
+  var introAutoOpen = !!(introActive && cfg.intro && cfg.intro.autoOpen);
   var musicKick = null; // set by the music module; called when the curtains part
+
+  // Fired once when the invitation becomes visible to the guest (curtains
+  // parted, skipped, or already opened this session). Modules registered
+  // later listen through whenIntroOpened(), so the order of boot doesn't matter.
+  var introOpenState = { opened: false, listeners: [] };
+  function markIntroOpened() {
+    if (introOpenState.opened) return;
+    introOpenState.opened = true;
+    var listeners = introOpenState.listeners.splice(0);
+    listeners.forEach(function (fn) { fn(); });
+  }
+  function whenIntroOpened(fn) {
+    if (introOpenState.opened) fn();
+    else introOpenState.listeners.push(fn);
+  }
 
   /* ============ 0. Language / i18n ============
      English is the default. First-time visitors whose browser language
@@ -817,11 +833,12 @@
     });
 
     if (cfg.music.autoplay && !reduced) {
-      if (introActive) {
+      if (introActive && !introAutoOpen) {
         // The tap that parts the curtains starts the soundtrack.
         musicKick = play;
       } else {
         // Browsers block silent autoplay — start on the guest's first gesture.
+        // (Also covers auto-opened curtains, where there was no tap.)
         var startOnce = function () {
           if (audio.paused) play();
           window.removeEventListener("pointerdown", startOnce);
@@ -1417,6 +1434,107 @@
     update();
   })();
 
+  /* ============ 12d. Guided auto-scroll ============
+     Once the invitation opens, the page starts scrolling on its own.
+     Any manual scroll (wheel, touch, keys, scrollbar) pauses it; after
+     `resumeDelay` ms of quiet it carries on from where the guest left
+     off. It stops at the footer and never fights the guest. */
+  (function initAutoScroll() {
+    if (reduced) return;
+    var ac = cfg.autoScroll;
+    if (!ac || ac.enabled === false) return;
+
+    var speed = typeof ac.speed === "number" ? ac.speed : 60;
+    var resumeDelay = typeof ac.resumeDelay === "number" ? ac.resumeDelay : 5000;
+    var startDelay = typeof ac.delay === "number" ? ac.delay : 2000;
+    var SCROLL_KEYS = {
+      ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, Home: 1, End: 1,
+      " ": 1, Spacebar: 1,
+    };
+
+    var rafId = 0, lastTs = 0, lastAutoY = 0, active = false, reachedEnd = false, resumeTimer = 0;
+
+    function maxScroll() {
+      var doc = document.documentElement;
+      return Math.max(0, (doc.scrollHeight || 0) - window.innerHeight);
+    }
+
+    function scrollToY(y) {
+      lastAutoY = y;
+      try { window.scrollTo({ top: y, left: window.scrollX || 0, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, y); }
+    }
+
+    function stop() {
+      active = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    function tick(ts) {
+      if (!active) return;
+      if (!lastTs) lastTs = ts;
+      var dt = Math.min(0.1, (ts - lastTs) / 1000);
+      lastTs = ts;
+      var max = maxScroll();
+      var current = window.scrollY || window.pageYOffset || 0;
+      // The guest moved the page to somewhere we didn't send it.
+      if (Math.abs(current - lastAutoY) > 3) { markManual(); return; }
+      if (current >= max - 0.5) { reachedEnd = true; stop(); return; }
+      var next = Math.min(max, current + speed * dt);
+      scrollToY(next);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (active || reachedEnd || resumeTimer || document.hidden) return;
+      active = true;
+      lastTs = 0;
+      lastAutoY = window.scrollY || window.pageYOffset || 0;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function resetResumeTimer() {
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () {
+        resumeTimer = 0;
+        reachedEnd = false;
+        play();
+      }, resumeDelay);
+    }
+
+    function markManual() {
+      reachedEnd = false; // if they scroll back up, guidance resumes below
+      stop();
+      resetResumeTimer();
+    }
+
+    // Explicit gestures always count as taking control.
+    window.addEventListener("wheel", markManual, { passive: true });
+    window.addEventListener("touchmove", markManual, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (SCROLL_KEYS[e.key]) markManual();
+    });
+
+    // Scrollbar drags (and anything else that moves the page while paused).
+    window.addEventListener("scroll", function () {
+      if (active) {
+        if (Math.abs((window.scrollY || 0) - lastAutoY) > 3) markManual();
+      } else if (resumeTimer) {
+        // Keep deferring while the guest is still moving.
+        resetResumeTimer();
+      }
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else if (!resumeTimer && !reachedEnd) play();
+    });
+
+    whenIntroOpened(function () {
+      setTimeout(play, startDelay);
+    });
+  })();
+
   /* ============ 5. Fit names on one line ============
      Keep each script name on a single line: shrink the font until it
      fits. Below 20px, give up and allow wrapping (very long names). */
@@ -1520,6 +1638,7 @@
       if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
       document.body.classList.remove("is-locked");
       document.body.classList.add("is-live");
+      markIntroOpened();
       var main = $("#invite");
       if (main) {
         main.setAttribute("tabindex", "-1");
@@ -1559,6 +1678,7 @@
 
       setTimeout(function () {
         introEl.classList.add("is-done");
+        markIntroOpened();
         // Hand focus into the page now that the invitation is open.
         var main = $("#invite");
         if (main) {
@@ -1573,6 +1693,12 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !opened) skipStraightToSite();
     });
+
+    // Auto-open: let the guest glimpse the closed curtains, then part them
+    // on their own. A tap on the button before then still opens instantly.
+    if (introAutoOpen) {
+      setTimeout(function () { if (!opened) open(); }, 2000);
+    }
   })();
 
   /* ============ Static reveals (sections that don't re-render) ============ */
