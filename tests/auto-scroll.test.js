@@ -30,6 +30,9 @@ test('auto-scroll pauses on manual input and resumes after the idle delay', () =
   assert.match(script, /if \(reduced\) return;\s*var ac = cfg\.autoScroll;/);
 });
 
-test('music waits for the first gesture when the curtains open on their own', () => {
-  assert.match(script, /if \(introActive && !introAutoOpen\) \{[\s\S]*?musicKick = play;/);
+test('music tries to autoplay and falls back to the first gesture if blocked', () => {
+  assert.match(script, /musicKick = play;/);
+  assert.match(script, /whenIntroOpened\(function \(\) \{\s*if \(audio\.paused\) play\(\);\s*\}\);/);
+  assert.match(script, /function armGesture\(\) \{[\s\S]*?window\.addEventListener\("pointerdown", gestureHandler/);
+  assert.match(script, /p\.then\(function \(\) \{[\s\S]*?markPlaying\(\);\s*\}, function \(\) \{[\s\S]*?armGesture\(\);/);
 });

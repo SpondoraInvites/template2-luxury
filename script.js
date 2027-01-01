@@ -805,14 +805,63 @@
       }, dur / steps);
     }
 
-    function play() {
-      var p = audio.play();
-      if (p && p.catch) p.catch(function () { /* still blocked; user can tap the button */ });
+    var starting = false;
+    var gestureHandler = null;
+
+    function markPlaying() {
       audio.volume = 0;
       fadeTo(0.55);
       btn.classList.add("is-playing");
       btn.setAttribute("aria-pressed", "true");
       label();
+    }
+
+    // Autoplay policies can block sound until the guest interacts. When that
+    // happens, listen for the first real gesture and start the soundtrack then.
+    // (Taps on the music button are left to its own click handler.)
+    function armGesture() {
+      if (gestureHandler) return;
+      gestureHandler = function (e) {
+        if (e && e.target && e.target.closest && e.target.closest("#musicBtn")) return;
+        disarmGesture();
+        if (audio.paused) play();
+      };
+      window.addEventListener("pointerdown", gestureHandler, { passive: true });
+      window.addEventListener("touchstart", gestureHandler, { passive: true });
+      window.addEventListener("wheel", gestureHandler, { passive: true });
+      window.addEventListener("keydown", gestureHandler);
+    }
+
+    function disarmGesture() {
+      if (!gestureHandler) return;
+      window.removeEventListener("pointerdown", gestureHandler);
+      window.removeEventListener("touchstart", gestureHandler);
+      window.removeEventListener("wheel", gestureHandler);
+      window.removeEventListener("keydown", gestureHandler);
+      gestureHandler = null;
+    }
+
+    function play() {
+      if (!audio.paused || starting) return;
+      starting = true;
+      var p;
+      try { p = audio.play(); }
+      catch (e) { starting = false; armGesture(); return; }
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          starting = false;
+          disarmGesture();
+          markPlaying();
+        }, function () {
+          // Blocked by the browser — try again on the guest's first gesture.
+          starting = false;
+          armGesture();
+        });
+      } else {
+        starting = false;
+        disarmGesture();
+        markPlaying();
+      }
     }
 
     function pause() {
@@ -833,20 +882,17 @@
     });
 
     if (cfg.music.autoplay && !reduced) {
-      if (introActive && !introAutoOpen) {
-        // The tap that parts the curtains starts the soundtrack.
+      if (introActive) {
+        // A tap on Open starts the soundtrack in that same gesture.
+        // Auto-opened curtains try anyway; if the browser blocks it,
+        // play() falls back to the guest's first gesture.
         musicKick = play;
-      } else {
-        // Browsers block silent autoplay — start on the guest's first gesture.
-        // (Also covers auto-opened curtains, where there was no tap.)
-        var startOnce = function () {
-          if (audio.paused) play();
-          window.removeEventListener("pointerdown", startOnce);
-          window.removeEventListener("keydown", startOnce);
-        };
-        window.addEventListener("pointerdown", startOnce);
-        window.addEventListener("keydown", startOnce);
       }
+      // Covers skipped / already-open intros, and browsers that allow
+      // unmuted autoplay outright.
+      whenIntroOpened(function () {
+        if (audio.paused) play();
+      });
     }
 
     // Pause politely when the tab is hidden.
