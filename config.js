@@ -53,7 +53,7 @@ const INVITE_CONFIG = {
   /* ---------- Ceremony / occasion ---------- */
   // Reception datetime — local time. Countdown, calendar links and the
   // displayed date all derive from this one value.
-  weddingDateTime: "2027-03-27T14:00:00+06:00",
+  weddingDateTime: "2027-03-27T13:30:00+06:00",
   dateDisplay: "Saturday, 27 March 2027",
   city: "Savar, Dhaka",
 
@@ -87,12 +87,12 @@ const INVITE_CONFIG = {
       name: "Reception",
       tagline: "join us for an afternoon of celebration & blessings",
       date: "Saturday, 27 March 2027",
-      time: "2:00 PM onwards",
+      time: "1:30 PM onwards",
       venue: "Suchona Party Palace",
       address: "Avenue Junayad Tower, 7, 1 Thana Rd, Savar 1340",
       mapQuery: "23.838016,90.251002",
       calDate: "2027-03-27",
-      calStart: "14:00",
+      calStart: "13:30",
       calEnd: "23:00",
       calTz: "Asia/Dhaka",
     },
@@ -186,7 +186,7 @@ const INVITE_CONFIG = {
     city: "সাভার, ঢাকা",
 
     welcome: {
-      parents1: "পুত্র — মোঃ মিনাস উদ্দিন ও রাবেয়া বেগম",
+      parents1: "পুত্র — মোঃ মিনাছ উদ্দিন ও রাবেয়া বেগম",
       parents2: "কন্যা — মোঃ দেলোয়ার হোসেন ও ফরিদা আক্তার",
       inviteLine:
         "আপনাদের সৌভাগ্য ও আশীর্বাদে তাঁরা শুরু করতে যাচ্ছে জীবনের নতুন অধ্যায় — সেই আয়োজনে আপনাদের আন্তরিক আমন্ত্রণ।",
@@ -202,12 +202,12 @@ const INVITE_CONFIG = {
         name: "রিসেপশন",
         tagline: "উদযাপন ও দোয়ার এক দুপুরে আপনাকে স্বাগতম",
         date: "শনিবার, ২৭ মার্চ ২০২৭",
-        time: "দুপুর ২টা থেকে",
+        time: "দুপুর ১:৩০টা থেকে",
         venue: "সুচনা পার্টি প্যালেস",
         address: "অ্যাভেনিউ জুনায়াদ টাওয়ার, ৭, ১ থানা রোড, সাভার ১৩৪০",
         mapQuery: "23.838016,90.251002",
         calDate: "2027-03-27",
-        calStart: "14:00",
+        calStart: "13:30",
         calEnd: "23:00",
         calTz: "Asia/Dhaka",
       },
